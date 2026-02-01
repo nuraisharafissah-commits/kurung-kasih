@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kurung Collection | Kurung Kasih</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display:wght@600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:wght@500;700&display=swap">
+  
+  <style>
+    body { font-family: "Poppins", sans-serif; margin: 0; background-color: beige; color: #333; scroll-behavior: smooth; }
+    h1, h2 { font-family: "Playfair Display", sans-serif; text-align: center; }
+
+    /* Navigation */
+    .navbar { background: beige; padding: 15px; text-align: left; position: sticky; top: 0; z-index: 1000; }
+    .navbar a { margin: 20px; text-decoration: none; color: #000; font-weight: bold; transition: opacity 0.3s; }
+    .navbar a:hover { opacity: 0.6; }
+
+    /* Product Grid */
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+    .product-card { cursor: pointer; background: white; border-radius: 10px; padding-bottom: 15px; text-align: center; transition: 0.3s; box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+    .product-card img { width: 100%; height: 400px; object-fit: cover; object-position: top; border-radius: 10px 10px 0 0; }
+    .product-card:hover { transform: translateY(-5px); }
+
+    /* Cart Sidebar */
+    .cart-nav { position: fixed; top: 20px; right: 20px; background: white; padding: 10px 20px; border-radius: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); z-index: 1001; font-weight: bold; cursor: pointer; }
+    #cart-count { background: #8b735b; color: white; border-radius: 50%; padding: 2px 8px; margin-left: 5px; }
+    .cart-sidebar { position: fixed; right: -350px; top: 0; width: 300px; height: 100%; background: white; box-shadow: -5px 0 15px rgba(0,0,0,0.1); transition: 0.3s; z-index: 10000; padding: 20px; overflow-y: auto; }
+    .cart-sidebar.open { right: 0; }
+    .remove-item { color: #ff4444; cursor: pointer; float: right; font-size: 12px; font-weight: bold; }
+    
+    .ship-input { width: 100%; padding: 10px; margin: 5px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+
+    .modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center; }
+    .modal-content { background: white; width: 90%; max-width: 900px; padding: 30px; border-radius: 15px; position: relative; display: flex; gap: 20px; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    .modal-left, .modal-right { flex: 1; }
+    .img-wrapper { width: 100%; height: 500px; overflow: hidden; border-radius: 10px; background: #f9f9f9; }
+    .img-wrapper img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .close-btn { position: absolute; right: 20px; top: 10px; font-size: 30px; cursor: pointer; }
+
+    .size-btn { border: 1px solid #ddd; background: white; padding: 5px 10px; margin: 5px; cursor: pointer; border-radius: 4px; }
+    .size-btn.active { background: #8b735b; color: white; }
+    .color-circle { display: inline-block; width: 25px; height: 25px; border-radius: 50%; margin: 5px; cursor: pointer; border: 2px solid #eee; }
+    .color-circle.active { border-color: #333; transform: scale(1.2); }
+    .btn { display: block; width: 100%; padding: 12px; margin: 10px 0; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; text-align: center; }
+    .btn-cart { background: #8b735b; color: white; }
+    .btn-clear { background: #ccc; color: #333; }
+    .view-toggle-btn { margin-top: 10px; padding: 8px 15px; background: #f0f0f0; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; }
+  </style>
+
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script type="text/javascript">
+     (function(){
+        emailjs.init("w20LCHQO72xN8Zl3M"); 
+     })();
+  </script>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <a href="KURUNGKASIH.html">Home</a>
+    <a href="#about">About Us</a>
+    <a href="KURUNGKASIH.html#product">Our Product</a>
+    <a href="#collection.html">Our Collection</a>
+    <a href="KURUNGKASIH.html#location">Location</a>
+    <a href="KURUNGKASIH.html#contact">Contact</a>
+  </nav>
+
+  <div id="cartSidebar" class="cart-sidebar">
+    <span class="close-btn" onclick="toggleCart()">&times;</span>
+    <h2>Order Summary</h2>
+    <div id="cartitemlist"></div>
+    <hr>
+    
+    <div id="customer-form" style="margin-top: 20px;">
+      <h3 style="font-size: 16px;">Shipping Details</h3>
+      <input type="text" id="cust-name" class="ship-input" placeholder="Full Name">
+      <input type="tel" id="cust-phone" class="ship-input" placeholder="Phone Number (601...)">
+      <input type="email" id="cust-email" class="ship-input" placeholder="Email Address">
+    </div>
+
+    <div style="display: flex; justify-content: space-between; font-weight: bold; margin: 10px 0;">
+        <span>Total Price:</span>
+        <span id="cart-total">RM 0.00</span>
+    </div>
+    <button class="btn btn-cart" onclick="processOrder()">Place Order</button>
+    <button class="btn btn-clear" onclick="clearCart()">Empty Cart</button>
+  </div>
+
+  <div class="cart-nav" onclick="toggleCart()">
+    <i class="fa-solid fa-cart-shopping"></i> Cart: <span id="cart-count">0</span>
+  </div>
+
+  <h1>Our Collection</h1>
+
+  <div class="product-grid" id="product">
+    <div class="product-card" onclick="openProduct('Kebarung Ayu', '95.00', 'XS,S,M,L,XL,2XL,3XL', 'Dusty Pink,Cream,White,Brown,Nude', 'kebarung ayu.png', 'size guide.png', 'Cotton - Comfortable and gentle on the skin.')">
+      <img src="kebarung ayu.png"><p><strong>Kebarung Ayu</strong><br>RM 95.00</p>
+    </div>
+    <div class="product-card" onclick="openProduct('Kebarung Melur', '95.00', 'XS,S,M,L,XL,2XL,3XL', 'Royal Blue,Navy,Cream,Lilac,Dusty Pink,Lime', 'kebarung melur.png', 'size guide.png', 'Delta Crepe - Lightweight and soft.')">
+      <img src="kebarung melur.png"><p><strong>Kebarung Melur</strong><br>RM 95.00</p>
+    </div>
+    <div class="product-card" onclick="openProduct('Kebarung Raya', '95.00', 'XS,S,M,L,XL,2XL,3XL', 'Emerald,Black,Baby Blue,Royal Blue,Red,White', 'kebarung raya.png', 'size guide.png', 'Cotton - Breathable and soft')">
+      <img src="kebarung raya.png"><p><strong>Kebarung Raya</strong><br>RM 95.00</p>
+    </div>
+    <div class="product-card" onclick="openProduct('Kebaya Yogya', '195.00', 'XS,S,M,L,XL,2XL,3XL', 'Emerald,Black,Soft Yellow,Green,Lilac', 'kebaya yogya.png', 'size guide.png', 'Kasa Rubia - Indonesian inspired Kebaya.')">
+      <img src="kebaya yogya.png"><p><strong>Kebaya Yogya</strong><br>RM 195.00</p>
+    </div>
+    <div class="product-card" onclick="openProduct('Kebaya Nyonya', '140.00', 'XS,S,M,L,XL,2XL,3XL', 'Emerald,Black,White,Yellow,Dusty Pink,Cream', 'kebaya nyonya.png', 'size guide.png', 'Delta Crepe - Lightweight and breathable.')">
+      <img src="kebaya nyonya.png"><p><strong>Kebaya Nyonya</strong><br>RM 140.00</p>
+    </div>
+    <div class="product-card" onclick="openProduct('Kebaya Moden', '130.00', 'XS,S,M,L,XL,2XL,3XL', 'Emerald,Black,Dusty Pink,Cream', 'kebaya moden.png', 'size guide.png', 'Cotton - Modern sleek cutting.')">
+      <img src="kebaya moden.png"><p><strong>Kebaya Moden</strong><br>RM 130.00</p>
+    </div>
+    <div class="product-card" onclick="openProduct('Kaftan Lily', '160.00', 'XS,S,M,L,XL,2XL,3XL', 'Emerald,Black,Royal Blue,Cream', 'kaftan lily.png', 'size guide.png', 'Moss Crepe - Flowy floral kaftan.')">
+      <img src="kaftan lily.png"><p><strong>Kaftan Lily</strong><br>RM 160.00</p>
+    </div>
+    <div class="product-card" onclick="openProduct('Kaftan Plain', '100.00', 'XS,S,M,L,XL,2XL,3XL', 'Emerald,Black,Cream,Dusty Pink', 'kaftan plain.png', 'ssize guide.png', 'Satin - Minimalist daily kaftan.')">
+      <img src="kaftan plain.png"><p><strong>Kaftan Plain</strong><br>RM 100.00</p>
+    </div>
+    <div class="product-card" onclick="openProduct('Kaftan Shimmer', '150.00', 'XS,S,M,L,XL,2XL,3XL', 'Emerald,Black,Cream,Blue,Yellow,Dusty Pink,White', 'kaftan shimmer.png', 'size guide.png', 'Silk - Elegant shimmer material.')">
+      <img src="kaftan shimmer.png"><p><strong>Kaftan Shimmer</strong><br>RM 150.00</p>
+    </div>
+    <div class="product-card" onclick="openProduct('Kurung Kedah Ayu', '160.00', 'XS,S,M,L,XL,2XL,3XL', 'Emerald,Black,Lilac,White,Blue', 'kedah ayu.png', 'size guide.png', 'Marion Fabric - Comfortable traditional wear.')">
+      <img src="kedah ayu.png"><p><strong>Kedah Ayu</strong><br>RM 160.00</p>
+    </div>
+    <div class="product-card" onclick="openProduct('Kurung Kedah Lestari', '140.00', 'XS,S,M,L,XL,2XL,3XL', 'Emerald,Black,Blue,Yellow,Cream', 'kedah lestari.png', 'size guide.png', 'Dupion Silk - Lightweight material.')">
+      <img src="kedah lestari.png"><p><strong>Kedah Lestari</strong><br>RM 140.00</p>
+    </div>
+    <div class="product-card" onclick="openProduct('Kurung Kedah Sofea', '130.00', 'XS,S,M,L,XL,2XL,3XL', 'Emerald,Black,Brown,Lilac', 'kedah sofea.png', 'size guide.png', 'Marion Fabric - Breathable.')">
+      <img src="kedah sofea.png"><p><strong>Kedah Sofea</strong><br>RM 130.00</p>
+    </div>
+    <div class="product-card" onclick="openProduct('Kurung Pahang Dahlia', '130.00', 'XS,S,M,L,XL,2XL,3XL', 'Emerald,Black,Dusty Pink,Yellow', 'pahang dahlia.png', 'size guide.png', 'Chiffon - Classic Pahang cutting.')">
+      <img src="pahang dahlia.png"><p><strong>Pahang Dahlia</strong><br>RM 130.00</p>
+    </div>
+    <div class="product-card" onclick="openProduct('Kurung Pahang Lunara', '150.00', 'XS,S,M,L,XL,2XL,3XL', 'Emerald,Black,Nude,Cream,Lilac,Dusty Pink', 'pahang lunara.png', 'size guide.png', 'Dobby Cotton - Elegant long kurung.')">
+      <img src="pahang lunara.png"><p><strong>Pahang Lunara</strong><br>RM 150.00</p>
+    </div>
+    <div class="product-card" onclick="openProduct('Kurung Pahang Elara', '180.00', 'XS,S,M,L,XL,2XL,3XL', 'Emerald,Black,White', 'pahang elara.png', 'size guide.png', 'Cotton - Graceful traditional look.')">
+      <img src="pahang elara.png"><p><strong>Pahang Elara</strong><br>RM 180.00</p>
+    </div>
+  </div>
+
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeProduct()">&times;</span>
+      <div class="modal-left">
+        <div class="img-wrapper">
+          <img id="pImg" src="">
+          <img id="pSizeChart" src="" style="display:none; object-fit: contain;">
+        </div>
+        <button class="view-toggle-btn" id="toggleBtn" onclick="toggleView()">View Size Chart</button>
+      </div>
+      <div class="modal-right">
+        <h2 id="pTitle"></h2>
+        <h3 id="pPrice" style="color:#8b735b"></h3>
+        <p id="pDesc"></p>
+        <div style="margin-bottom:15px;">
+          <strong>Select Size:</strong>
+          <div id="sizeContainer"></div>
+        </div>
+        <div style="margin-bottom:15px;">
+          <strong>Select Color:</strong>
+          <div id="colorContainer"></div>
+        </div>
+        <button class="btn btn-cart" onclick="addToCart()">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedSize = "";
+    let selectedColor = "";
+    let isShowingSizeChart = false;
+    let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+
+    const hexCodes = { 
+        "Dusty Pink": "#D8A1A1", "Cream": "#FFFDD0", "White": "#FFFFFF", "Brown": "#5C4033", 
+        "Nude": "#E3BC9A", "Royal Blue": "#002366", "Navy": "#000080", "Lilac": "#C8A2C8", 
+        "Lime": "#32CD32", "Emerald": "#50C878", "Black": "#000000", "Baby Blue": "#89CFF0", 
+        "Red": "#FF0000", "Soft Yellow": "#FFFACD", "Green": "#008000", "Yellow": "#FFFF00"
+    };
+
+    function openProduct(name, price, sizes, colors, img, sizeChart, desc) {
+      document.getElementById('pTitle').innerText = name;
+      document.getElementById('pPrice').innerText = "RM " + price;
+      document.getElementById('pDesc').innerText = desc;
+      document.getElementById('pImg').src = img;
+      document.getElementById('pSizeChart').src = sizeChart;
+      selectedSize = ""; selectedColor = "";
+      document.getElementById('productModal').style.display = 'flex';
+      
+      const sDiv = document.getElementById('sizeContainer');
+      sDiv.innerHTML = "";
+      sizes.split(',').forEach(s => {
+        let btn = document.createElement('button');
+        btn.className = 'size-btn';
+        btn.innerText = s.trim();
+        btn.onclick = () => {
+          document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedSize = s.trim();
+        };
+        sDiv.appendChild(btn);
+      });
+
+      const cDiv = document.getElementById('colorContainer');
+      cDiv.innerHTML = "";
+      colors.split(',').forEach(c => {
+        let circle = document.createElement('div');
+        circle.className = 'color-circle';
+        circle.style.backgroundColor = hexCodes[c.trim()] || "#ccc";
+        circle.onclick = () => {
+          document.querySelectorAll('.color-circle').forEach(cl => cl.classList.remove('active'));
+          circle.classList.add('active');
+          selectedColor = c.trim();
+        };
+        cDiv.appendChild(circle);
+      });
+    }
+
+    function toggleView() {
+      const pImg = document.getElementById('pImg');
+      const sChart = document.getElementById('pSizeChart');
+      const btn = document.getElementById('toggleBtn');
+      if (!isShowingSizeChart) {
+        pImg.style.display = "none"; sChart.style.display = "block";
+        btn.innerText = "View Product"; isShowingSizeChart = true;
+      } else {
+        pImg.style.display = "block"; sChart.style.display = "none";
+        btn.innerText = "View Size Chart"; isShowingSizeChart = false;
+      }
+    }
+
+    function addToCart() {
+      if(!selectedSize || !selectedColor) { alert("Please choose size and color!"); return; }
+      cartItems.push({
+        name: document.getElementById('pTitle').innerText,
+        price: document.getElementById('pPrice').innerText,
+        size: selectedSize,
+        color: selectedColor
+      });
+      saveAndRefresh();
+      alert("Added to cart!");
+      closeProduct();
+    }
+
+    function toggleCart() {
+      document.getElementById('cartSidebar').classList.toggle('open');
+      renderCart();
+    }
+
+    function renderCart() {
+      const list = document.getElementById('cartitemlist');
+      const totalDisplay = document.getElementById('cart-total');
+      if (cartItems.length === 0) {
+        list.innerHTML = "<p style='text-align:center;'>Empty.</p>";
+        totalDisplay.innerText = "RM 0.00";
+        return;
+      }
+      let total = 0;
+      list.innerHTML = "";
+      cartItems.forEach((item, index) => {
+        total += parseFloat(item.price.replace('RM', '').trim());
+        list.innerHTML += `<div style="margin-bottom:10px; border-bottom:1px solid #eee; padding-bottom:5px; font-size:13px;">
+          <span class="remove-item" onclick="removeItem(${index})">Remove</span>
+          <strong>${item.name}</strong><br>${item.color} | Size: ${item.size}<br>
+          <span style="color:#8b735b;">${item.price}</span></div>`;
+      });
+      totalDisplay.innerText = `RM ${total.toFixed(2)}`;
+    }
+
+    function removeItem(index) { cartItems.splice(index, 1); saveAndRefresh(); }
+    function clearCart() { if(confirm("Empty cart?")) { cartItems = []; saveAndRefresh(); } }
+    function closeProduct() { document.getElementById('productModal').style.display = 'none'; }
+    
+    function saveAndRefresh() {
+      localStorage.setItem('cartItems', JSON.stringify(cartItems));
+      document.getElementById('cart-count').innerText = cartItems.length;
+      renderCart();
+    }
+
+    function processOrder() {
+        const name = document.getElementById('cust-name').value;
+        const phone = document.getElementById('cust-phone').value;
+        const email = document.getElementById('cust-email').value;
+
+        if (!name || !phone || !email) { 
+            alert("Please fill in shipping details!"); 
+            return; 
+        }
+
+        let orderSummary = cartItems.map((item, i) => 
+            `${i+1}. ${item.name} (${item.color}, Size: ${item.size}) - ${item.price}`
+        ).join("\n");
+
+        const total = document.getElementById('cart-total').innerText;
+        const orderDate = new Date().toLocaleDateString('en-GB');
+
+        emailjs.send("service_ic43qtq", "template_9bo8ayb", {
+            to_name: name,
+            email: email,
+            customer_phone: phone,
+            order_details: orderSummary,
+            total_price: total,
+            order_date: orderDate
+        }).then(() => {
+            alert(`Success! E-Receipt sent to ${email}. Returning to Home.`);
+            cartItems = [];
+            localStorage.removeItem('cartItems');
+            saveAndRefresh();
+            window.location.href = "KURUNGKASIH.html"; 
+        }, (error) => {
+            alert("Error: " + JSON.stringify(error));
+        });
+    }
+
+    document.getElementById('cart-count').innerText = cartItems.length;
+  </script>
+
+<footer style="padding: 50px; text-align: center; font-family: 'Poppins', sans-serif; font-size: 14px; color: #777;">
+    <p>&copy; 2026 Kurung Kasih. Designed with Love.</p>
+</footer>
+  
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang= en>
+ <head>
+  <meta charset="utf-8">
+  <title> Kurung Kasih </title>
+  <link rel= "stylesheet" href="style.css"/>
+  <link rel="shortcut icon" type="image/jpeg" href="logo6.png"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet"href="https://fonts.googleapis.com/css?family=Playfair+Display:wght@600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:wght@500;700&display=swap">
+  <style> body {font-family: "Poppins", sans-serif;}
+  h1,h2,h3,h4,h5,h6 {font-family: "Playfair Display", sans-serif;}
+body, html {
+  min-height: 100%;
+  color: #777;
+  line-height: 1.8;
+  scroll-behavior: smooth;
+}
+</style>
+ </head>
+
+<body id= "top" style="
+margin:0;
+background-color: beige ;">
+
+  <!-- Back to top fixed clickable button-->
+
+    <a href="#top" class="back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </a>
+<style>
+  .back-to-top {
+  position: fixed;
+  z-index: 20000;
+  color: black;
+  right: 30px;
+  bottom: 30px;
+  background: white;
+  padding: 10px;
+  border-radius: 50%;
+}
+
+.back-to-top:hover {
+  opacity: 0.6;
+  transform: translateY(-5px);
+}
+</style>
+
+  <!--First division-->
+
+<nav class= "navbar" style="
+  background: beige;
+  padding: 15px;
+  text-align: left;
+  position: sticky;
+  top: 0;
+  z-index: 1000;">
+    <a href="KURUNGKASIH.html" style="
+  margin: 20px;
+  text-decoration: none;
+  color: #000;
+  font-weight: bold;
+  transition: opacity 0.3s;"> Home </a>
+
+    <a href="#about" style="
+  margin: 20px;
+  text-decoration: none;
+  color: #000;
+  font-weight: bold;
+  transition: opacity 0.3s;"> About Us</a>
+
+    <a href="#product" style="
+  margin: 20px;
+  text-decoration: none;
+  color: #000;
+  font-weight: bold;
+  transition: opacity 0.3s;"> Our Product</a>
+
+    <a href="collection.html" style="
+  margin: 20px;
+  text-decoration: none;
+  color: #000;
+  font-weight: bold;
+  transition: opacity 0.3s;">Our Collection</a>
+
+    <a href="#location" style="
+  margin: 20px;
+  text-decoration: none;
+  color: #000;
+  font-weight: bold;
+  transition: opacity 0.3s;">Our Boutique</a>
+
+    <a href="#contact" style="
+  margin: 20px;
+  text-decoration: none;
+  color: #000;
+  font-weight: bold;
+  transition: opacity 0.3s;">Contact</a>
+  </nav>
+
+    <style>
+
+.navbar a:hover {
+  opacity: 0.6;
+}
+    </style>
+
+
+<header id="header"></header>
+
+<script src="script.js"></script>
+
+<style>
+ #header {
+  width: 100%;
+  height: 1000px;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 1s ease-in-out;
+}
+</style>
+
+<script>
+const images = [
+  "bg1.png",
+  "bg2.png"
+];
+
+let index = 0;
+const header = document.getElementById("header");
+
+function changeHeaderImage() {
+  header.style.backgroundImage = `url(${images[index]})`;
+  index = (index + 1) % images.length;
+}
+
+changeHeaderImage();
+setInterval(changeHeaderImage, 3000);
+</script>
+
+<!--Product Section-->
+
+<section id="product">
+  <h2 style="text-align: center; color: black;">Our Products</h2>
+
+  <div class="product-category" style="
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  max-width: 1100px;
+  margin: auto;">
+
+    <a href="collection.html" style="text-decoration: none;
+  color: black;">
+      <img src="kedah.png" style="
+      width: 100%;
+  height: 400px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.3s;">
+      <p>Kurung Kedah</p>
+    </a>
+
+    <a href="collection.html" style="text-decoration: none;
+  color: black;">
+      <img src="kebarung.png" style="width: 100%;
+  height: 400px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.3s;">
+      <p style="
+  margin-top: 10px;
+  font-weight: bold;">Kebarung</p>
+    </a>
+
+    <a href="collection.html" style="text-decoration: none;
+  color: black;">
+      <img src="kaftan.jpg" style="width: 100%;
+  height: 400px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.3s;">
+      <p style=" 
+  margin-top: 10px;
+  font-weight: bold;">Kaftan</p>
+    </a>
+
+    <a href="collection.html" style="text-decoration: none;
+  color: black;">
+      <img src="kebaya.jpg" style="width: 100%;
+  height: 400px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.3s;">
+      <p style=" 
+  margin-top: 10px;
+  font-weight: bold;">Kebaya</p>
+    </a>
+
+    <a href="collection.html" style="text-decoration: none;
+  color: black;">
+      <img src="pahang.webp" style="width: 100%;
+  height: 400px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.3s;">
+      <p style="
+  margin-top: 10px;
+  font-weight: bold;">Kurung Pahang</p>
+    </a>
+  </div>
+</section>
+
+<style>
+  
+.product-category img:hover {
+  transform: scale(1.05);
+}
+</style>
+
+<!--About Us Section-->
+
+<img src="logo6.png" style="height: 500px; margin: 100px; float: left;" alt="Kurung Kasih logo"/>
+
+
+<div id="about" style="
+    height: 500px;
+    margin: 70px;">
+    <h1 style="
+    text-align: center;
+    color: black;
+    ">About us</h1>
+    <p style="
+    font-family: Poppins, sans-serif;
+    font-size: 20px;
+    color: black;"> 
+    Founded in 2026, Kurung Kasih was created with a vision to redefine baju kurung for the modern generation while preserving its cultural essence. Our brand combines classic silhouettes with contemporary touches, offering designs that are versatile, comfortable, and elegant. At Kurung Kasih, we are committed to delivering quality craftsmanship and meaningful designs that allow women to express their style with confidence and grace. </p>
+</div>
+
+<!--location section-->
+
+<section id="location" style="
+padding: 80px 20px;
+text-align: center;">
+    <h1 style=" font-size: 40px; color: black;">Location</h1>
+    <div style="
+    margin: 100px;
+    display: flex;
+    gap:40px;
+    text-align: center;">
+        
+        <div style=" width: 50%;">
+            <img src="Kedai.jpg" style="
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            "alt="Kurung Kasih Location">
+        </div>
+
+        <div style="
+        flex: 1;
+        min-width: 100px;">
+            <h3 style="
+            font-size: 50px;
+            color: black;">Our Boutique</h3>
+            <p style="
+            font-size: 25px;
+             color: #333;
+             font-family: 'Poppins', sans-serif;
+             ">Lot G-12, Bangsar Shopping Centre,<br> 59000 Kuala Lumpur, Malaysia
+            </p>
+            <p style="
+            font-size: 25px;
+            font-family: 'Poppins', sans-serif;">
+                <strong>Opening Hours:</strong><br>
+                Monday - Saturday: 10:00 AM - 21:00 PM <br> Sunday: 10:00 AM - 15:00 PM
+            </p>
+        </div>
+    </div>
+</section>
+
+<hr style="
+border: 0;
+height: 1px;
+background: #d1ccb7;
+max-width: 80%;
+margin: auto;">
+
+<!--Contact Section-->
+
+<section id="contact" style="
+padding: 100px 20px;
+text-align: center;">
+    <div style="
+    max-width: 800px;
+    margin: auto;">
+        <h1>Contact Us</h1>
+        <p style="
+        font-family: 'Poppins', sans-serif;
+        color: black;
+        margin-bottom: 30px;">
+            Have questions about our collections or need styling advice? <br> Reach out to us below.
+        </p>
+
+        <form id="contact-form" style="
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        text-align: left;">
+            <input type="text" name="user_name" placeholder="Your Name" required style="
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-family: 'Poppins';
+            outline: none;">
+            <input type="email" name="user_email" placeholder="Your Email" required style="
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-family: 'Poppins';
+            outline: none;">
+            <textarea name= "message" placeholder="Your Message"required style="
+            grid-column: span 2;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-family: 'Poppins';
+            height: 150px;
+            outline: none;"></textarea>
+            <button type="submit" style="
+            grid-column: span 2;
+            padding: 18px;
+            background: black;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Poppins';">
+                SEND MESSAGE
+            </button>
+        </form>
+
+        <div style="margin-top: 40px; font-size: 24px;">
+            <a href="#" style="color: black;margin: 0 15px;"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" style="color: black; margin: 0 15px;"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" style="color: black; margin: 0 15px;"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+    </div>
+</section>
+ 
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+  emailjs.init("Br7UaZhbjHuZjVJ8b"); // replace this
+})();
+
+document.getElementById("contact-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  emailjs.sendForm(
+    "service_bfjyeme",
+    "template_1bawe9j",
+    this
+  )
+  .then(function() {
+    alert("Message sent successfully 💌");
+  }, function(error) {
+    alert("Failed to send message 😢");
+    console.log(error);
+  });
+});
+</script>
+
+
+<footer style="padding: 50px; text-align: center; font-family: 'Poppins', sans-serif; font-size: 14px; color: #777;">
+    <p>&copy; 2026 Kurung Kasih. Designed with Love.</p>
+</footer>
+
+</body>
+</html>
